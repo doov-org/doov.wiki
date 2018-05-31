@@ -19,7 +19,7 @@ See [latest version in maven central](TODO).
 
 ## Usage
 
-Based on previous section [[Domain-Model-Annotation.md]], we now have an
+Based on previous section [[Domain Model Annotation]], we now have an
 annotated class named `com.example.domain.model.Model` with an `EMAIL` field ID
 from `com.example.domain.field.ModelFieldId`.
 
@@ -92,5 +92,5 @@ You have generated:
 
 ## Next
 
-See [[Validation-Rules.md]]
+See [[Validation Rules]]
 

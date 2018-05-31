@@ -120,5 +120,5 @@ public class Account {
 
 ## Next
 
-See [[DSL-Code-Generation.md]].
+See [[DSL Code Generation]].
 
