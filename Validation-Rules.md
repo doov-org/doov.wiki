@@ -52,7 +52,8 @@ public interface SampleRules {
 
 ## API
 
-TODO
+- **[[Boolean Rules]]** for boolean validation (not, and, or, etc.)
+- **[[String Rules]]** for string validation (matches, length, etc.)
 
 ## Next
 
