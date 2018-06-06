@@ -1,6 +1,6 @@
 ## Installation
 
-See [latest version in maven central](TODO).
+See [latest version in maven central](https://search.maven.org/#search|ga|1|io.doov).
 
 ```xml
 <!-- The dependency for the annotations, field ID, constraints -->
@@ -11,13 +11,20 @@ See [latest version in maven central](TODO).
 </dependency>
 ```
 
+## Sample project
+
+This documentation is based on [the sample project in
+dOOv](https://github.com/lesfurets/dOOv/tree/master/sample). You can replace
+the package name `io.doov.sample` by your package name as `com.example.myapp`
+and classes name `Sample` with `MyApp`.
+
 ## Usage
 
 The idea behind dOOv is that you "key" (annotate with an ID) each field you
 will want to query later. Those keys are used as a base for the code generator
 that will produce the DSL.
 
-### Path constraint, path annotation and field ID
+### Path constraint, path annotation and field ID (package `field`)
 
 You first need to create a path annotation, a field ID, a readable and a path
 constraint:
@@ -37,15 +44,15 @@ constraint:
 #### Path annotation
 
 ```java
-package com.example.domain.field;
+package io.doov.sample.field;
 
 @Path
 @Retention(RetentionPolicy.RUNTIME)
-public @interface ModelPath {
+public @interface SamplePath {
 
-    ModelFieldId field();
+    SampleFieldId field();
 
-    ModelConstraint constraint() default ModelConstraint.NONE;
+    SampleConstraint constraint() default SampleConstraint.NONE;
 
     String readable() default "";
 
@@ -55,22 +62,22 @@ public @interface ModelPath {
 #### Field ID
 
 ```java
-package com.example.domain.field;
+package io.doov.sample.field;
 
-public enum ModelFieldId implements FieldId { EMAIL }
+public enum SampleFieldId implements FieldId { EMAIL }
 ```
 
 #### Path constraint
 
 ```java
-package com.example.domain.field;
+package io.doov.sample.field;
 
-public enum ModelConstraint implements PathConstraint { NONE }
+public enum SampleConstraint implements PathConstraint { NONE }
 ```
 
-### Model annotation
+### Model annotation (package `model`)
 
-You can then annotate your model with the annotation `ModelPath` and the field
+You can then annotate your model with the annotation `SamplePath` and the field
 ID `EMAIL` you created.
 
 #### Root model class
@@ -80,9 +87,9 @@ generator. It is a common pattern to have multiple root class, with multiple
 code generation, that will generate multiple DSLs.
 
 ```java
-package com.example.domain.model;
+package io.doov.sample.model;
 
-public class Model {
+public class SampleModel {
     
     private Acccount account;
     
@@ -100,11 +107,11 @@ public class Model {
 #### Account model class
 
 ```java
-package com.example.domain.model;
+package io.doov.sample.model;
 
 public class Account {
 
-    @ModelPath(field = ModelFieldId.EMAIL, readable = "account email")
+    @SamplePath(field = SampleFieldId.EMAIL, readable = "account email")
     private String email;
 
     public String getEmail() {

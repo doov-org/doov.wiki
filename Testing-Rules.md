@@ -1,6 +1,6 @@
 ## Installation
 
-See [latest version in maven central](TODO).
+See [latest version in maven central](https://search.maven.org/#search|ga|1|io.doov).
 
 ```xml
 <!-- The dependency for doov-assertions -->
@@ -11,25 +11,54 @@ See [latest version in maven central](TODO).
 </dependency>
 <!-- The dependency on your generated DSL -->
 <dependency>
-  <groupId>com.example</groupId>
-  <artifactId>my-generated-dsl</artifactId>
-  <version>1.0-SNAPSHOT</version>
-</dependency>
-<!-- The dependency on your validation rules -->
-<dependency>
-  <groupId>com.example</groupId>
-  <artifactId>my-validation-rules</artifactId>
+  <groupId>io.doov</groupId>
+  <artifactId>doov-sample-generated</artifactId>
   <version>1.0-SNAPSHOT</version>
 </dependency>
 ```
+
+## Sample project
+
+This documentation is based on [the sample project in
+dOOv](https://github.com/lesfurets/dOOv/tree/master/sample). You can replace
+the package name `io.doov.sample` by your package name as `com.example.myapp`
+and classes name `Sample` with `MyApp`.
 
 ### Usage
 
 The dOOv assertions depends on AssertJ, so you can use the `assertThat` syntax.
 
 ```java
-ValidationRule rule = DOOV.when(userFirstName().isNotNull().or(userLastName().isNull()))
-                          .validate();
-assertThat(rule).validates(model).hasFailedNodeEmpty();
+package io.doov.sample.validation;
+
+import static io.doov.sample.validation.SampleRules.RULE_EMAIL;
+
+public interface SampleRulesTest {
+
+    private Model model;
+
+    @Before
+    public void before() {
+        Account account = new Account();
+        account.setEmail("account@email.com");
+
+        model = new Model();
+        model.setAccount(account);
+    }
+
+    @Test
+    public void test() {
+        assertThat(RULE_EMAIL).validates(model);
+    }
+
+}
 ```
+
+## API
+
+TODO
+
+## Next
+
+Finished :-)
 

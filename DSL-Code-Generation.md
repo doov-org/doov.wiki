@@ -1,6 +1,6 @@
 ## Installation
 
-See [latest version in maven central](TODO).
+See [latest version in maven central](https://search.maven.org/#search|ga|1|io.doov).
 
 ```xml
 <!-- The dependency for the code generator -->
@@ -9,19 +9,26 @@ See [latest version in maven central](TODO).
   <artifactId>doov-generator</artifactId>
   <version>LATEST</version>
 </dependency>
-<!-- The dependency on your model -->
+<!-- The dependency on your model (see previous step) -->
 <dependency>
-  <groupId>com.example</groupId>
-  <artifactId>my-domain</artifactId>
+  <groupId>io.doov</groupId>
+  <artifactId>doov-sample-base</artifactId>
   <version>1.0-SNAPSHOT</version>
 </dependency>
 ```
 
+## Sample project
+
+This documentation is based on [the sample project in
+dOOv](https://github.com/lesfurets/dOOv/tree/master/sample). You can replace
+the package name `io.doov.sample` by your package name as `com.example.myapp`
+and classes name `Sample` with `MyApp`.
+
 ## Usage
 
 Based on previous section [[Domain Model Annotation]], we now have an
-annotated class named `com.example.domain.model.Model` with an `EMAIL` field ID
-from `com.example.domain.field.ModelFieldId`.
+annotated class named `io.doov.sample.model.SampleModel` with an `EMAIL` field ID
+from `io.doov.sample.field.SampleFieldId`.
 
 The code generator will produce a specific DSL for your domain model.
 
@@ -38,9 +45,9 @@ The code generator will produce a specific DSL for your domain model.
           <goal>generate</goal>
         </goals>
         <configuration>
-          <packageFilter>com.example.model</packageFilter>
-          <fieldClass>com.example.domain.field.ModelFieldId</fieldClass>
-          <sourceClass>com.example.domain.model.Model</sourceClass>
+          <packageFilter>io.doov.sample</packageFilter>
+          <fieldClass>io.doov.sample.field.SampleFieldId</fieldClass>
+          <sourceClass>io.doov.sample.model.SampleModel</sourceClass>
         </configuration>
       </execution>
     </executions>
@@ -83,9 +90,9 @@ TODO
 
 You have generated:
 
-- **`io.doov.sample.field.dsl.DslModel`**: your new DSL for your model :), that
+- **`io.doov.sample.field.dsl.DslSampleModel`**: your new DSL for your model :), that
   is the class you are going to use to write validation rules
-- **`io.doov.sample.field.ModelFieldInfo`**: internal class for field
+- **`io.doov.sample.field.SampleFieldInfo`**: internal class for field
   informations
 - **`io.doov.sample.model.SampleModelWrapper`**: internal class for the field
   accessors
