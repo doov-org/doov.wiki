@@ -9,8 +9,8 @@
 - [[Domain Model Annotation]]
 - [[DSL Code Generation]]
 - [[Validation Rules]]
-  - [[Boolean Rules]]
-  - [[String Rules]]
+  - [[Rules API]]
+  - [[Rules chaining]]
 - [[Validation Engine]]
 - [[Testing Rules]]
 
