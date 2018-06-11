@@ -125,6 +125,33 @@ public class Account {
 }
 ```
 
+### i18n
+
+Operator are already i18n in dOOv. You can also translate your domain model.
+Instead of using a string in the `readable` attribute in your path annotation,
+you can use a key string that will be used to load the corresponding key in the
+resource bundle.
+
+```java
+package io.doov.sample.model;
+
+public class Account {
+
+    @SamplePath(field = SampleFieldId.EMAIL, readable = "account.email")
+    private String email;
+
+}
+```
+
+The resource bundle that is automaticaly loaded needs to be located in
+`io.doov.sample.field.i18n`, and named `SampleModelResourceBundle` (because you
+model root is `SampleModel`). You can also register more bundle by calling
+`io.doov.core.dsl.meta.i18n.ResourceBundleProvider#register`.
+
+```
+account.email=Courriel du compte
+```
+
 ## Next
 
 See [[DSL Code Generation]].

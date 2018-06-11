@@ -9,36 +9,73 @@ corresponding condition of type `DefaultCondition`. For example, when you call
 
 ### Basic rules
 
-- `DefaultCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/DefaultCondition.html)): rules that are available on all fields such as `eq`, `isNull`, etc.
-- `BooleanCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/BooleanCondition.html)): rules that are available on `Boolean` fields such as `isTrue`, `isFalse`, etc.
-- `NumericCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/NumericConditoin.html)): rules that are available on `Integer`, `Double`, etc. fields such as `greaterThan`, `lesserThan`, etc.
-- `IterableCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/IterableCondition.html)): rules that are avaible on `Collection` fields such as `contains`, etc.
-- `TemporalCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TemporalCondition.html)): rules that are available on `LocalDate`, `LocalTime` fields such as `after`, `before`, etc.
-- `StringCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/StringCondition.html)): rules that are avaible on `String` fields such as `matches`, `length`, etc.
+#### `DefaultCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/DefaultCondition.html))
+
+Rules that are available on all fields such as `eq`, `isNull`, etc.
+
+```java
+# The user last name is not null
+DOOV.when(userLastName.isNotNull()).validate();
+```
+
+#### `BooleanCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/BooleanCondition.html))
+
+Rules that are available on `Boolean` fields such as `isTrue`, `isFalse`, etc.
+
+```java
+# The account accept emails
+DOOV.when(accountAcceptEmail.isTrue()).validate();
+```
+
+#### `NumericCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/NumericConditoin.html))
+
+Rules that are available on `Integer`, `Double`, etc. fields such as
+`greaterThan`, `lesserThan`, etc.
+
+```java
+# The user ID is greater than 0
+DOOV.when(userId.greaterThan(0)).validate();
+```
+
+#### `IterableCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/IterableCondition.html))
+
+Rules that are avaible on `Collection` fields such as `contains`, etc.
+
+```java
+# The account preferences mail list contains 3 elements
+DOOV.when(accountPreferencesMail.hasSize(3)).validate();
+```
+
+#### `TemporalCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TemporalCondition.html))
+
+Rules that are available on `LocalDate`, `LocalTime` fields such as `after`,
+`before`, etc.
+
+```java
+# The account creation date is less than 6 months ago
+DOOV.when(accountCreationDate.monthsBetween(LocalDateSuppliers.today()).lesserThan(6)).validate();
+```
+
+#### `StringCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/StringCondition.html))
+
+Rules that are avaible on `String` fields such as `matches`, `length`, etc.
+
+```java
+# The account email mathches email ending in .com
+DOOV.when(accountEmail.matches("\\w+@\\w+[.]com")).validate();
+```
 
 ### Logical rules
 
-- `LogicalBinaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)): TODO
-- `LogicalNaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)): TODO
-- `LogicalUnaryConditoin` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)): TODO
+Rules that makes composing rules possible.
 
-## Example
+#### `LogicalBinaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)):
 
-The field `accountAcceptEmail` is of type `BooleanFieldInfo` that delegates the
-validation to `BooleanCondition`.
+#### `LogicalNaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)):
 
-```java
-package io.doov.sample.validation;
+TODO
 
-import static io.doov.sample.field.dsl.DslSampleModel.accountEmailAccepted;
+#### `LogicalUnaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)):
 
-public interface SampleRules {
-
-    // Validates email is accepted
-    ValidationRule RULE_EMAIL_ACCEPTED = DslModel
-        .when(accountEmailAccepted.isTrue())
-        .validate();
-
-}
-```
+TODO
 
