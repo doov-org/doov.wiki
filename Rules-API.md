@@ -14,7 +14,7 @@ corresponding condition of type `DefaultCondition`. For example, when you call
 Rules that are available on all fields such as `eq`, `isNull`, etc.
 
 ```java
-# The user last name is not null
+// The user last name is not null
 DOOV.when(userLastName.isNotNull()).validate();
 ```
 
@@ -23,7 +23,7 @@ DOOV.when(userLastName.isNotNull()).validate();
 Rules that are available on `Boolean` fields such as `isTrue`, `isFalse`, etc.
 
 ```java
-# The account accept emails
+// The account accept emails
 DOOV.when(accountAcceptEmail.isTrue()).validate();
 ```
 
@@ -33,7 +33,7 @@ Rules that are available on `Integer`, `Double`, etc. fields such as
 `greaterThan`, `lesserThan`, etc.
 
 ```java
-# The user ID is greater than 0
+// The user ID is greater than 0
 DOOV.when(userId.greaterThan(0)).validate();
 ```
 
@@ -42,7 +42,7 @@ DOOV.when(userId.greaterThan(0)).validate();
 Rules that are avaible on `Collection` fields such as `contains`, etc.
 
 ```java
-# The account preferences mail list contains 3 elements
+// The account preferences mail list contains 3 elements
 DOOV.when(accountPreferencesMail.hasSize(3)).validate();
 ```
 
@@ -52,7 +52,7 @@ Rules that are available on `LocalDate`, `LocalTime` fields such as `after`,
 `before`, etc.
 
 ```java
-# The account creation date is less than 6 months ago
+// The account creation date is less than 6 months ago
 DOOV.when(accountCreationDate.monthsBetween(LocalDateSuppliers.today()).lesserThan(6)).validate();
 ```
 
@@ -61,7 +61,7 @@ DOOV.when(accountCreationDate.monthsBetween(LocalDateSuppliers.today()).lesserTh
 Rules that are avaible on `String` fields such as `matches`, `length`, etc.
 
 ```java
-# The account email mathches email ending in .com
+// The account email mathches email ending in .com
 DOOV.when(accountEmail.matches("\\w+@\\w+[.]com")).validate();
 ```
 
@@ -69,13 +69,45 @@ DOOV.when(accountEmail.matches("\\w+@\\w+[.]com")).validate();
 
 Rules that makes composing rules possible.
 
-#### `LogicalBinaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)):
+#### `LogicalBinaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/LogicalBinaryCondition.html)):
 
-#### `LogicalNaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)):
+Rules that are available on any `Condition` such as `and`, `or`, etc. The order
+of declaration is important: the logical rules will get executed from left to
+right. There is no logical operator precedence in dOOv!
 
-TODO
+```java
+// The user name is complete
+DOOV.when(userFirstName.isNotNull()
+      .or(userLastName.isNotNull())
+    .validate();
+```
 
-#### `LogicalUnaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TODO.html)):
+#### `LogicalNaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/DOOV.html)):
+Rules that are applicable to a list of `Condition` such as `count`, `matchAll`,
+etc. They are available on the `DOOV` class.
 
-TODO
+You can use this syntax as you would use logical binary condition, since
+`matchAll` is like `and` (and `matchAny` is like `or`), but takes a list of
+conditions instead of two elements. It also makes possible to do logical
+precedence, by giving you the control over the resulting syntax tree.
+
+```java
+// The account is valid either if both first name AND last name is not
+// null, OR the email is not null
+DOOV.when(DOOV.matchAny(DOOV.matchAll(userFirstName.isNotNull(),
+                                      userLastName.isNotNull()),
+                        accountEmail.isNotNull()))
+    .validate();
+```
+
+#### `LogicalUnaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/LogicalUnaryCondition.html)):
+
+Rules that are applicable to one `Condition` such as `negate`, etc. Note that
+some are already available on `DefaultCondition`. They are available on the
+`DOOV` class.
+
+```java
+// Bob cannot have an account
+DOOV.when(DOOV.negate(userFirstName.eq("bob"))).validate();
+```
 
