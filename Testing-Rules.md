@@ -48,6 +48,7 @@ import static io.doov.sample.validation.SampleRules.RULE_EMAIL;
 public interface SampleRulesTest {
 
     private Model model;
+    private ModelWrapper modelWrapper;
 
     @Before
     public void before() {
@@ -56,11 +57,12 @@ public interface SampleRulesTest {
 
         model = new Model();
         model.setAccount(account);
+        modelWrapper = new ModelWrapper(model);
     }
 
     @Test
     public void test() {
-        assertThat(RULE_EMAIL).validates(model)
+        assertThat(RULE_EMAIL).validates(modelWrapper)
                 .hasFailureCause("")
                 .isFalse();
     }
