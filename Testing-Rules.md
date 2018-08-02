@@ -37,11 +37,12 @@ and classes name `Sample` with `MyApp`.
 
 ### Usage
 
-The dOOv assertions depends on AssertJ, so you can use the `assertThat` syntax.
+The dOOv assertions depends on AssertJ, so you can use the `assertThat` syntax with fluent test assertions.
 
 ```java
 package io.doov.sample.validation;
 
+import static io.doov.assertions.Assertions.assertThat;
 import static io.doov.sample.validation.SampleRules.RULE_EMAIL;
 
 public interface SampleRulesTest {
@@ -59,15 +60,13 @@ public interface SampleRulesTest {
 
     @Test
     public void test() {
-        assertThat(RULE_EMAIL).validates(model);
+        assertThat(RULE_EMAIL).validates(model)
+                .hasFailureCause("")
+                .isFalse();
     }
 
 }
 ```
-
-## API
-
-TODO
 
 ## Next
 
