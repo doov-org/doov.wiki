@@ -2,6 +2,7 @@
 
 See [latest version in maven central](https://search.maven.org/#search|ga|1|io.doov).
 
+**Maven**
 ```xml
 <!-- The dependency for the annotations, field ID, constraints -->
 <dependency>
@@ -9,6 +10,13 @@ See [latest version in maven central](https://search.maven.org/#search|ga|1|io.d
   <artifactId>doov-core</artifactId>
   <version>LATEST</version>
 </dependency>
+```
+
+**Gradle**
+```groovy
+dependencies {
+  compile group: 'io.doov', name: 'doov-core', version:'2.+'
+}
 ```
 
 ## Sample project
