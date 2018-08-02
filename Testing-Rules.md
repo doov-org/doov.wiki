@@ -2,6 +2,8 @@
 
 See [latest version in maven central](https://search.maven.org/#search|ga|1|io.doov).
 
+**Maven**
+
 ```xml
 <!-- The dependency for doov-assertions -->
 <dependency>
@@ -15,6 +17,15 @@ See [latest version in maven central](https://search.maven.org/#search|ga|1|io.d
   <artifactId>doov-sample-generated</artifactId>
   <version>1.0-SNAPSHOT</version>
 </dependency>
+```
+
+**Gradle**
+
+```groovy
+dependencies {
+  compile group: 'io.doov', name: 'doov-assertions', version: '2.+'
+  compile project(':doov-sample-generated')
+}
 ```
 
 ## Sample project
