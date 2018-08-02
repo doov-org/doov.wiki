@@ -8,6 +8,7 @@
 
 - [[Domain Model Annotation]]
 - [[DSL Code Generation]]
+  - [[Code Generation Configurations]]
 - [[Validation Rules]]
   - [[Rules API]]
   - [[Rules chaining]]
