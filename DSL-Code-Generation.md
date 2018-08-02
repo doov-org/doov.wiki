@@ -2,6 +2,7 @@
 
 See [latest version in maven central](https://search.maven.org/#search|ga|1|io.doov).
 
+**Maven**
 ```xml
 <!-- The dependency for the code generator -->
 <dependency>
@@ -15,6 +16,14 @@ See [latest version in maven central](https://search.maven.org/#search|ga|1|io.d
   <artifactId>doov-sample-base</artifactId>
   <version>1.0-SNAPSHOT</version>
 </dependency>
+```
+
+**Gradle**
+```groovy
+dependencies {
+  // The dependency on the model subproject (see previous step)
+  compile project(':doov-sample-base')
+}
 ```
 
 ## Sample project
@@ -84,7 +93,44 @@ The resulting classes will be in `src/generated/java`
 
 ### Gradle code generator
 
-TODO
+Apply dOOv code generator plugin
+```groovy
+buildscript {
+    repositories {
+        mavenCentral()
+    }
+    dependencies {
+        classpath group: 'io.doov', name: 'doov-gradle-generator', version: '2.+'
+    }
+}
+
+apply plugin: 'io.doov.generator'
+
+```
+
+Configure the plugin execution
+```groovy
+doovCodeGen {
+  doovSampleModel {
+    packageFilter = 'io.doov.sample'
+    fieldClass = 'io.doov.sample.field.SampleFieldId'
+    sourceClass = 'io.doov.sample.model.SampleModel'
+  }
+}
+```
+
+Then you can run the gradle build, 
+```bash
+./gradlew build
+```
+
+or directly the task by its name.
+
+```bash
+./gradlew doovSampleModel
+```
+
+The resulting classes will be in `build/doov/doovSampleModel`
 
 ### Resulting classes
 
