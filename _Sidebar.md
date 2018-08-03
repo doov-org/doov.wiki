@@ -13,6 +13,7 @@
   - [[Rules API]]
   - [[Rules chaining]]
 - [[Validation Engine]]
+- [[Mapping Rules]]
 - [[Testing Rules]]
 - [[dOOv without code generation]]
 
