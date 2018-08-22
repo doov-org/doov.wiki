@@ -1,6 +1,6 @@
 ## Documentation
 
-See javadoc for [StringCondition](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/StringCondition.html).
+See javadoc for [StringCondition](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/StringCondition.html).
 
 ## Usage
 

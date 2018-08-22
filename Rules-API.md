@@ -9,7 +9,7 @@ corresponding condition of type `DefaultCondition`. For example, when you call
 
 ### Basic rules
 
-#### `DefaultCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/DefaultCondition.html))
+#### `DefaultCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/DefaultCondition.html))
 
 Rules that are available on all fields such as `eq`, `isNull`, etc.
 
@@ -18,7 +18,7 @@ Rules that are available on all fields such as `eq`, `isNull`, etc.
 DOOV.when(userLastName.isNotNull()).validate();
 ```
 
-#### `BooleanCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/BooleanCondition.html))
+#### `BooleanCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/BooleanCondition.html))
 
 Rules that are available on `Boolean` fields such as `isTrue`, `isFalse`, etc.
 
@@ -27,7 +27,7 @@ Rules that are available on `Boolean` fields such as `isTrue`, `isFalse`, etc.
 DOOV.when(accountAcceptEmail.isTrue()).validate();
 ```
 
-#### `NumericCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/NumericConditoin.html))
+#### `NumericCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/NumericConditoin.html))
 
 Rules that are available on `Integer`, `Double`, etc. fields such as
 `greaterThan`, `lesserThan`, etc.
@@ -37,7 +37,7 @@ Rules that are available on `Integer`, `Double`, etc. fields such as
 DOOV.when(userId.greaterThan(0)).validate();
 ```
 
-#### `IterableCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/IterableCondition.html))
+#### `IterableCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/IterableCondition.html))
 
 Rules that are avaible on `Collection` fields such as `contains`, etc.
 
@@ -46,7 +46,7 @@ Rules that are avaible on `Collection` fields such as `contains`, etc.
 DOOV.when(accountPreferencesMail.hasSize(3)).validate();
 ```
 
-#### `TemporalCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/TemporalCondition.html))
+#### `TemporalCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/TemporalCondition.html))
 
 Rules that are available on `LocalDate`, `LocalTime` fields such as `after`,
 `before`, etc.
@@ -56,7 +56,7 @@ Rules that are available on `LocalDate`, `LocalTime` fields such as `after`,
 DOOV.when(accountCreationDate.monthsBetween(LocalDateSuppliers.today()).lesserThan(6)).validate();
 ```
 
-#### `StringCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/StringCondition.html))
+#### `StringCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/StringCondition.html))
 
 Rules that are avaible on `String` fields such as `matches`, `length`, etc.
 
@@ -69,7 +69,7 @@ DOOV.when(accountEmail.matches("\\w+@\\w+[.]com")).validate();
 
 Rules that makes composing rules possible.
 
-#### `LogicalBinaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/LogicalBinaryCondition.html)):
+#### `LogicalBinaryCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/LogicalBinaryCondition.html)):
 
 Rules that are available on any `Condition` such as `and`, `or`, etc. The order
 of declaration is important: the logical rules will get executed from left to
@@ -82,7 +82,7 @@ DOOV.when(userFirstName.isNotNull()
     .validate();
 ```
 
-#### `LogicalNaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/DOOV.html)):
+#### `LogicalNaryCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/DOOV.html)):
 Rules that are applicable to a list of `Condition` such as `count`, `matchAll`,
 etc. They are available on the `DOOV` class.
 
@@ -100,7 +100,7 @@ DOOV.when(DOOV.matchAny(DOOV.matchAll(userFirstName.isNotNull(),
     .validate();
 ```
 
-#### `LogicalUnaryCondition` ([javadoc](http://doov.io/site/core/apidocs/io/doov/core/dsl/impl/LogicalUnaryCondition.html)):
+#### `LogicalUnaryCondition` ([javadoc](https://doov-io.github.io/doov/site/core/apidocs/io/doov/core/dsl/impl/LogicalUnaryCondition.html)):
 
 Rules that are applicable to one `Condition` such as `negate`, etc. Note that
 some are already available on `DefaultCondition`. They are available on the
