@@ -15,5 +15,6 @@
 - [[Validation Engine]]
 - [[Mapping Rules]]
 - [[Testing Rules]]
+- [[Predicate Reduction]]
 - [[dOOv without code generation]]
 
