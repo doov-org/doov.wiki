@@ -68,38 +68,6 @@ public class Execute {
 }
 ```
 
-### Registry
-
-You can use a registry to keep your rules organized without keeping actual
-references to them.
-
-```java
-package io.doov.sample.validation;
-
-import static io.doov.core.dsl.impl.DefaultRuleRegistry#REGISTRY_DEFAULT;
-
-public interface SampleRulesWithRegistry {
-
-    static {
-        DslModel
-            .when(accountEmail.matches("\\w+[@]\\w+\\.com"))
-            .registerOn(REGISTRY_DEFAULT);
-    }
-
-}
-```
-
-Validate them by streaming the rules of a registry and calling
-`ValidationRule#executeOn` with your model instance as an argument.
-
-```java
-REGISTRY_DEFAULT.stream()
-    .map(rule -> rule.executeOn(model))
-    .filter(Result::isInvalid)
-    .map(Result::message)
-    .collect(toList());
-```
-
 ### Syntax tree
 
 The rules provides an AST that can be printed as a human readable format with
