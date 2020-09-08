@@ -22,12 +22,12 @@
 * Cassandra Meetup (Paris) - June 24, 2018 - [Goto Cassandra in 40 minutes](https://doov.org/conference/goto_cassandra_in_40_minutes.html)
 * Oracle Code (Paris) - July 3, 2018 - DSL.using(java).toGoBeyond(BeanValidation) - [[Youtube]](https://www.youtube.com/watch?v=Jm_OWSQ3uuQ)
 * Sorbonne University (Paris) - July 11, 2018 - [Implementing failure causes with dOOv](https://doov.org/conference/implementing_failure_causes_with_doov.html)
-* Sorbonne University (Paris) - October 12, 2018 - How to create a Fluent API DSL with a lambda builder
+* Sorbonne University (Paris) - October 12, 2018 - [How to create a Fluent API DSL with a lambda builder](https://doov.org/conference/how_to_create_dsl_with_lambda_builders_ocode18.html)
 * CodeOne (San Francisco) - October 23, 2018 - [How to create a Fluent API DSL with a lambda builder](https://doov.org/conference/how_to_create_dsl_with_lambda_builders_ocode18.html)
 ### 2019
 * Oracle Code (Roma) - April 4, 2019 - [How to create a Fluent API DSL with a lambda builder](https://doov.org/conference/how_to_create_dsl_with_lambda_builders_roma.html) - [[Youtube]](https://www.youtube.com/watch?v=GDcBoEBO73Y)
 * Nantes JUG - April 25, 2019 - [How to create a Fluent API DSL with a lambda builder](https://doov.org/conference/how_to_create_dsl_with_lambda_builders_nantes_jug.html)
 * CodeOne (San Francisco) - September 19, 2019 - [How to Share the Business Logic in a Polyglot App Mixing Java and TypeScript](https://doov.org/conference/how_to_share_business_logic_polyglot_java_ts_ocode19.html)
-* Sorbonne University (Paris) - October 11, 2019 - [Goto Cassandra in 60 minutes](goto_cassandra_in_60_minutes.html) - [[Youtube]](https://www.youtube.com/watch?v=dBC3ldNU-3g)
-* Sorbonne University (Paris) - October 11, 2019 - [How to Share the Business Logic in a Polyglot App Mixing Java and TypeScript](how_to_share_business_logic_polyglot_java_ts_ocode19.html) - [[Youtube]](https://www.youtube.com/watch?v=HmKaUdP6SKo)
+* Sorbonne University (Paris) - October 11, 2019 - [Goto Cassandra in 60 minutes](https://doov.org/conference/goto_cassandra_in_60_minutes.html) - [[Youtube]](https://www.youtube.com/watch?v=dBC3ldNU-3g)
+* Sorbonne University (Paris) - October 11, 2019 - [How to Share the Business Logic in a Polyglot App Mixing Java and TypeScript](https://doov.org/conference/how_to_share_business_logic_polyglot_java_ts_ocode19.html) - [[Youtube]](https://www.youtube.com/watch?v=HmKaUdP6SKo)
 

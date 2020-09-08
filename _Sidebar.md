@@ -14,4 +14,4 @@
 - [[Predicate Reduction]]
 - [[dOOv without code generation]]
 ***
-- [[Conferences and Trainings]]
+- [[Conferences and Events]]
