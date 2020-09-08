@@ -1,11 +1,7 @@
 - [[Home]]
-
 ***
-
 - [[Getting Started]]
-
 ***
-
 - [[Domain Model Annotation]]
 - [[DSL Code Generation]]
   - [[Code Generation Configuration]]
@@ -17,4 +13,5 @@
 - [[Testing Rules]]
 - [[Predicate Reduction]]
 - [[dOOv without code generation]]
-
+***
+- [[Conferences & videos]]
